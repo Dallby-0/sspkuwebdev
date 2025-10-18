@@ -11,6 +11,23 @@
     </view>
   </view>
 
+  <!-- 排序控件 -->
+  <view class="sort-container">
+    <picker 
+      range="{{sortOptions}}" 
+      range-key="label"
+      value="{{sortIndex}}" 
+      bindchange="onSortChange"
+      class="sort-picker"
+    >
+      <view class="picker-label">
+        <!-- 使用计算好的显示文本 -->
+        <text class="sort-text">{{sortDisplayText}}</text>
+        <text class="sort-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
   <!-- 加载态：骨架卡片（不依赖全局 .card 样式） -->
   <block wx:if="{{loading}}">
     <block wx:for="{{skeleton}}" wx:key="*this">
