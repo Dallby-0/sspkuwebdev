@@ -1,0 +1,37 @@
+\u003c?xml version="1.0" encoding="UTF-8"?u003e
+u003c!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd"u003e
+
+u003cmapper namespace="com.example.demo.app.mapper.RolePermissionMapper"u003e
+
+    u003c!-- 根据角色ID查询权限ID列表 --u003e
+    u003cselect id="findPermissionIdsByRoleId" resultType="java.lang.Long"u003e
+        SELECT permission_id FROM t_role_permission WHERE role_id = #{roleId}
+    u003c/selectu003e
+
+    u003c!-- 根据权限ID查询角色ID列表 --u003e
+    u003cselect id="findRoleIdsByPermissionId" resultType="java.lang.Long"u003e
+        SELECT role_id FROM t_role_permission WHERE permission_id = #{permissionId}
+    u003c/selectu003e
+
+    u003c!-- 为角色分配权限 --u003e
+    u003cinsert id="insert" parameterType="RolePermission"u003e
+        INSERT INTO t_role_permission(role_id, permission_id)
+        VALUES(#{roleId}, #{permissionId})
+    u003c/insertu003e
+
+    u003c!-- 取消角色权限 --u003e
+    u003cdelete id="delete" parameterType="RolePermission"u003e
+        DELETE FROM t_role_permission WHERE role_id = #{roleId} AND permission_id = #{permissionId}
+    u003c/deleteu003e
+
+    u003c!-- 批量为角色分配权限 --u003e
+    u003cinsert id="batchInsert" parameterType="java.util.List"u003e
+        INSERT INTO t_role_permission(role_id, permission_id)
+        VALUES
+        u003cforeach collection="list" item="item" separator=","u003e
+            (#{item.roleId}, #{item.permissionId})
+        u003c/foreachu003e
+    u003c/insertu003e
+
+u003c/mapperu003e

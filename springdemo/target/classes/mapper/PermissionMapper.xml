@@ -1,0 +1,65 @@
+\u003c?xml version="1.0" encoding="UTF-8"?u003e
+u003c!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd"u003e
+
+u003cmapper namespace="com.example.demo.app.mapper.PermissionMapper"u003e
+
+    u003c!-- 结果映射：定义数据库字段与 Java 属性的对应关系 --u003e
+    u003cresultMap id="PermissionResultMap" type="Permission"u003e
+        u003cid property="id" column="id"/u003e
+        u003cresult property="name" column="name"/u003e
+        u003cresult property="code" column="code"/u003e
+        u003cresult property="type" column="type"/u003e
+        u003cresult property="path" column="path"/u003e
+        u003cresult property="component" column="component"/u003e
+        u003cresult property="icon" column="icon"/u003e
+        u003cresult property="parentId" column="parent_id"/u003e
+        u003cresult property="module" column="module"/u003e
+        u003cresult property="sort" column="sort"/u003e
+    u003c/resultMapu003e
+
+    u003c!-- 查询所有权限 --u003e
+    u003cselect id="findAll" resultMap="PermissionResultMap"u003e
+        SELECT * FROM t_permission ORDER BY sort ASC
+    u003c/selectu003e
+
+    u003c!-- 根据ID查询权限 --u003e
+    u003cselect id="findById" resultMap="PermissionResultMap"u003e
+        SELECT * FROM t_permission WHERE id = #{id}
+    u003c/selectu003e
+
+    u003c!-- 根据角色ID查询权限 --u003e
+    u003cselect id="findByRoleId" resultMap="PermissionResultMap"u003e
+        SELECT p.* FROM t_permission p
+        JOIN t_role_permission rp ON p.id = rp.permission_id
+        WHERE rp.role_id = #{roleId}
+        ORDER BY p.sort ASC
+    u003c/selectu003e
+
+    u003c!-- 创建权限 --u003e
+    u003cinsert id="insert" parameterType="Permission"u003e
+        INSERT INTO t_permission(name, code, type, path, component, icon, parent_id, module, sort)
+        VALUES(#{name}, #{code}, #{type}, #{path}, #{component}, #{icon}, #{parentId}, #{module}, #{sort})
+    u003c/insertu003e
+
+    u003c!-- 更新权限 --u003e
+    u003cupdate id="update" parameterType="Permission"u003e
+        UPDATE t_permission
+        SET name = #{name},
+            code = #{code},
+            type = #{type},
+            path = #{path},
+            component = #{component},
+            icon = #{icon},
+            parent_id = #{parentId},
+            module = #{module},
+            sort = #{sort}
+        WHERE id = #{id}
+    u003c/updateu003e
+
+    u003c!-- 删除权限 --u003e
+    u003cdelete id="deleteById" parameterType="Long"u003e
+        DELETE FROM t_permission WHERE id = #{id}
+    u003c/deleteu003e
+
+u003c/mapperu003e
