@@ -1,53 +1,53 @@
-\u003c?xml version="1.0" encoding="UTF-8"?u003e
-u003c!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd"u003e
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-u003cmapper namespace="com.example.demo.app.mapper.RoleMapper"u003e
+<mapper namespace="com.example.demo.app.mapper.RoleMapper">
 
-    u003c!-- 结果映射：定义数据库字段与 Java 属性的对应关系 --u003e
-    u003cresultMap id="RoleResultMap" type="Role"u003e
-        u003cid property="id" column="id"/u003e
-        u003cresult property="name" column="name"/u003e
-        u003cresult property="code" column="code"/u003e
-        u003cresult property="description" column="description"/u003e
-        u003cresult property="createTime" column="create_time"/u003e
-        u003cresult property="updateTime" column="update_time"/u003e
-    u003c/resultMapu003e
+    <!-- 结果映射：定义数据库字段与 Java 属性的对应关系 -->
+    <resultMap id="RoleResultMap" type="Role">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="code" column="code"/>
+        <result property="description" column="description"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
 
-    u003c!-- 查询所有角色 --u003e
-    u003cselect id="findAll" resultMap="RoleResultMap"u003e
+    <!-- 查询所有角色 -->
+    <select id="findAll" resultMap="RoleResultMap">
         SELECT * FROM t_role ORDER BY id ASC
-    u003c/selectu003e
+    </select>
 
-    u003c!-- 根据ID查询角色 --u003e
-    u003cselect id="findById" resultMap="RoleResultMap"u003e
+    <!-- 根据ID查询角色 -->
+    <select id="findById" resultMap="RoleResultMap">
         SELECT * FROM t_role WHERE id = #{id}
-    u003c/selectu003e
+    </select>
 
-    u003c!-- 根据名称查询角色 --u003e
-    u003cselect id="findByName" resultMap="RoleResultMap"u003e
+    <!-- 根据名称查询角色 -->
+    <select id="findByName" resultMap="RoleResultMap">
         SELECT * FROM t_role WHERE name = #{name}
-    u003c/selectu003e
+    </select>
 
-    u003c!-- 创建角色 --u003e
-    u003cinsert id="insert" parameterType="Role"u003e
+    <!-- 创建角色 -->
+    <insert id="insert" parameterType="Role">
         INSERT INTO t_role(name, code, description, create_time, update_time)
         VALUES(#{name}, #{code}, #{description}, #{createTime}, #{updateTime})
-    u003c/insertu003e
+    </insert>
 
-    u003c!-- 更新角色 --u003e
-    u003cupdate id="update" parameterType="Role"u003e
+    <!-- 更新角色 -->
+    <update id="update" parameterType="Role">
         UPDATE t_role
         SET name = #{name},
             code = #{code},
             description = #{description},
             update_time = #{updateTime}
         WHERE id = #{id}
-    u003c/updateu003e
+    </update>
 
-    u003c!-- 删除角色 --u003e
-    u003cdelete id="deleteById" parameterType="Long"u003e
+    <!-- 删除角色 -->
+    <delete id="deleteById" parameterType="Long">
         DELETE FROM t_role WHERE id = #{id}
-    u003c/deleteu003e
+    </delete>
 
-u003c/mapperu003e
+</mapper>

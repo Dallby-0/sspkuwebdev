@@ -15,9 +15,9 @@ public class UserRoleServiceImpl {
     @Autowired
     private UserRoleMapper userRoleMapper;
     
-    public boolean assignRoles(Long userId, Listu003cLongu003e roleIds) {
+    public boolean assignRoles(Long userId, List<Long> roleIds) {
         // 先删除原有角色关联
-        Listu003cUserRoleu003e existingRelations = userRoleMapper.findRoleIdsByUserId(userId)
+        List<UserRole> existingRelations = userRoleMapper.findRoleIdsByUserId(userId)
                 .stream()
                 .map(roleId -> new UserRole(userId, roleId))
                 .collect(Collectors.toList());
@@ -28,22 +28,22 @@ public class UserRoleServiceImpl {
         
         // 批量添加新的角色关联
         if (roleIds != null && !roleIds.isEmpty()) {
-            Listu003cUserRoleu003e newRelations = roleIds.stream()
+            List<UserRole> newRelations = roleIds.stream()
                     .map(roleId -> new UserRole(userId, roleId))
                     .collect(Collectors.toList());
             
-            return userRoleMapper.batchInsert(newRelations) u003e 0;
+            return userRoleMapper.batchInsert(newRelations) > 0;
         }
         
         return true;
     }
     
-    public Setu003cLongu003e getUserRoleIds(Long userId) {
-        Listu003cLongu003e roleIds = userRoleMapper.findRoleIdsByUserId(userId);
+    public Set<Long> getUserRoleIds(Long userId) {
+        List<Long> roleIds = userRoleMapper.findRoleIdsByUserId(userId);
         return roleIds.stream().collect(Collectors.toSet());
     }
     
-    public Listu003cLongu003e getUsersByRoleId(Long roleId) {
+    public List<Long> getUsersByRoleId(Long roleId) {
         return userRoleMapper.findUserIdsByRoleId(roleId);
     }
 }

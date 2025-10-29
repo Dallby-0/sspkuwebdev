@@ -1,49 +1,49 @@
-\u003c?xml version="1.0" encoding="UTF-8"?u003e
-u003c!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd"u003e
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-u003cmapper namespace="com.example.demo.app.mapper.PermissionMapper"u003e
+<mapper namespace="com.example.demo.app.mapper.PermissionMapper">
 
-    u003c!-- 结果映射：定义数据库字段与 Java 属性的对应关系 --u003e
-    u003cresultMap id="PermissionResultMap" type="Permission"u003e
-        u003cid property="id" column="id"/u003e
-        u003cresult property="name" column="name"/u003e
-        u003cresult property="code" column="code"/u003e
-        u003cresult property="type" column="type"/u003e
-        u003cresult property="path" column="path"/u003e
-        u003cresult property="component" column="component"/u003e
-        u003cresult property="icon" column="icon"/u003e
-        u003cresult property="parentId" column="parent_id"/u003e
-        u003cresult property="module" column="module"/u003e
-        u003cresult property="sort" column="sort"/u003e
-    u003c/resultMapu003e
+    <!-- 结果映射：定义数据库字段与 Java 属性的对应关系 -->
+    <resultMap id="PermissionResultMap" type="Permission">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="code" column="code"/>
+        <result property="type" column="type"/>
+        <result property="path" column="path"/>
+        <result property="component" column="component"/>
+        <result property="icon" column="icon"/>
+        <result property="parentId" column="parent_id"/>
+        <result property="module" column="module"/>
+        <result property="sort" column="sort"/>
+    </resultMap>
 
-    u003c!-- 查询所有权限 --u003e
-    u003cselect id="findAll" resultMap="PermissionResultMap"u003e
+    <!-- 查询所有权限 -->
+    <select id="findAll" resultMap="PermissionResultMap">
         SELECT * FROM t_permission ORDER BY sort ASC
-    u003c/selectu003e
+    </select>
 
-    u003c!-- 根据ID查询权限 --u003e
-    u003cselect id="findById" resultMap="PermissionResultMap"u003e
+    <!-- 根据ID查询权限 -->
+    <select id="findById" resultMap="PermissionResultMap">
         SELECT * FROM t_permission WHERE id = #{id}
-    u003c/selectu003e
+    </select>
 
-    u003c!-- 根据角色ID查询权限 --u003e
-    u003cselect id="findByRoleId" resultMap="PermissionResultMap"u003e
+    <!-- 根据角色ID查询权限 -->
+    <select id="findByRoleId" resultMap="PermissionResultMap">
         SELECT p.* FROM t_permission p
         JOIN t_role_permission rp ON p.id = rp.permission_id
         WHERE rp.role_id = #{roleId}
         ORDER BY p.sort ASC
-    u003c/selectu003e
+    </select>
 
-    u003c!-- 创建权限 --u003e
-    u003cinsert id="insert" parameterType="Permission"u003e
+    <!-- 创建权限 -->
+    <insert id="insert" parameterType="Permission">
         INSERT INTO t_permission(name, code, type, path, component, icon, parent_id, module, sort)
         VALUES(#{name}, #{code}, #{type}, #{path}, #{component}, #{icon}, #{parentId}, #{module}, #{sort})
-    u003c/insertu003e
+    </insert>
 
-    u003c!-- 更新权限 --u003e
-    u003cupdate id="update" parameterType="Permission"u003e
+    <!-- 更新权限 -->
+    <update id="update" parameterType="Permission">
         UPDATE t_permission
         SET name = #{name},
             code = #{code},
@@ -55,11 +55,11 @@ u003cmapper namespace="com.example.demo.app.mapper.PermissionMapper"u003e
             module = #{module},
             sort = #{sort}
         WHERE id = #{id}
-    u003c/updateu003e
+    </update>
 
-    u003c!-- 删除权限 --u003e
-    u003cdelete id="deleteById" parameterType="Long"u003e
+    <!-- 删除权限 -->
+    <delete id="deleteById" parameterType="Long">
         DELETE FROM t_permission WHERE id = #{id}
-    u003c/deleteu003e
+    </delete>
 
-u003c/mapperu003e
+</mapper>

@@ -15,5 +15,6 @@ public class Role {
     private String code;
     private String description;
     private LocalDateTime createTime;
+    private LocalDateTime updateTime;
     private Integer isDefault;
 }

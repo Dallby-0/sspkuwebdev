@@ -11,7 +11,6 @@
         <result property="password" column="password"/>
         <result property="nickname" column="nickname"/>
         <result property="email" column="email"/>
-        <result property="phone" column="phone"/>
         <result property="status" column="status"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
@@ -34,8 +33,8 @@
 
     <!-- 创建用户 -->
     <insert id="insert" parameterType="User">
-        INSERT INTO t_user(username, password, nickname, email, phone, status, create_time, update_time)
-        VALUES(#{username}, #{password}, #{nickname}, #{email}, #{phone}, #{status}, #{createTime}, #{updateTime})
+        INSERT INTO t_user(username, password, nickname, email, status, create_time, update_time)
+        VALUES(#{username}, #{password}, #{nickname}, #{email}, #{status}, #{createTime}, #{updateTime})
     </insert>
 
     <!-- 更新用户 -->
@@ -45,7 +44,6 @@
             password = #{password},
             nickname = #{nickname},
             email = #{email},
-            phone = #{phone},
             status = #{status},
             update_time = #{updateTime}
         WHERE id = #{id}

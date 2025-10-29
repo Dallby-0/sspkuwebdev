@@ -7,10 +7,10 @@ import java.util.List;
 @Mapper
 public interface RolePermissionMapper {
     // 根据角色ID查询权限ID列表
-    Listu003cLongu003e findPermissionIdsByRoleId(Long roleId);
+    List<Long> findPermissionIdsByRoleId(Long roleId);
     
     // 根据权限ID查询角色ID列表
-    Listu003cLongu003e findRoleIdsByPermissionId(Long permissionId);
+    List<Long> findRoleIdsByPermissionId(Long permissionId);
     
     // 为角色分配权限
     int insert(RolePermission rolePermission);
@@ -19,5 +19,5 @@ public interface RolePermissionMapper {
     int delete(RolePermission rolePermission);
     
     // 批量为角色分配权限
-    int batchInsert(Listu003cRolePermissionu003e rolePermissions);
+    int batchInsert(List<RolePermission> rolePermissions);
 }
