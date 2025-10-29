@@ -5,6 +5,11 @@ spring:
     password: demo_pass_123
     driver-class-name: com.mysql.cj.jdbc.Driver
 
+# JWT配置
+jwt:
+  secret: JwtSecretKeyForDemoApplication1234567890
+  expiration: 3600000  # 1小时（毫秒）
+
 # MyBatis 配置
 mybatis:
   mapper-locations: classpath:mapper/*.xml  # Mapper XML 文件位置

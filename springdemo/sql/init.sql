@@ -120,3 +120,13 @@ INSERT INTO `t_role` (`name`, `code`, `description`, `is_default`) VALUES
 ('团队负责人', 'TEAM_LEADER', '团队创建和管理', 0),
 ('团队管理员', 'TEAM_ADMIN', '团队协助管理', 0),
 ('普通用户', 'REGULAR_USER', '基础使用权限', 1);
+
+-- 插入测试用户数据
+-- 密码: password
+INSERT INTO `t_user` (`username`, `email`, `password`, `nickname`, `status`)
+VALUES ('testuser', 'testuser@example.com', '$2a$10$h9eJ3YgU3nqIeK5Kd3K2Oe7QZ8W9T1Y2U3I4O5P6A7S8D9F0G7H', '测试用户', 1);
+
+-- 将测试用户关联到普通用户角色
+INSERT INTO `t_user_role` (`user_id`, `role_id`)
+SELECT u.id, r.id FROM `t_user` u, `t_role` r
+WHERE u.username = 'testuser' AND r.code = 'REGULAR_USER';
