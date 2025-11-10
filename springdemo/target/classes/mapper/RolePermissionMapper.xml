@@ -15,13 +15,13 @@
     </select>
 
     <!-- 为角色分配权限 -->
-    <insert id="insert" parameterType="RolePermission">
+    <insert id="insert" parameterType="com.example.demo.app.entity.RolePermission">
         INSERT INTO t_role_permission(role_id, permission_id)
         VALUES(#{roleId}, #{permissionId})
     </insert>
 
     <!-- 取消角色权限 -->
-    <delete id="delete" parameterType="RolePermission">
+    <delete id="delete" parameterType="com.example.demo.app.entity.RolePermission">
         DELETE FROM t_role_permission WHERE role_id = #{roleId} AND permission_id = #{permissionId}
     </delete>
 

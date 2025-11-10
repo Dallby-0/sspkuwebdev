@@ -5,7 +5,7 @@
 <mapper namespace="com.example.demo.app.mapper.PermissionMapper">
 
     <!-- 结果映射：定义数据库字段与 Java 属性的对应关系 -->
-    <resultMap id="PermissionResultMap" type="Permission">
+    <resultMap id="PermissionResultMap" type="com.example.demo.app.entity.Permission">
         <id property="id" column="id"/>
         <result property="name" column="name"/>
         <result property="code" column="code"/>
@@ -37,13 +37,13 @@
     </select>
 
     <!-- 创建权限 -->
-    <insert id="insert" parameterType="Permission">
+    <insert id="insert" parameterType="com.example.demo.app.entity.Permission">
         INSERT INTO t_permission(name, code, type, path, component, icon, parent_id, module, sort)
         VALUES(#{name}, #{code}, #{type}, #{path}, #{component}, #{icon}, #{parentId}, #{module}, #{sort})
     </insert>
 
     <!-- 更新权限 -->
-    <update id="update" parameterType="Permission">
+    <update id="update" parameterType="com.example.demo.app.entity.Permission">
         UPDATE t_permission
         SET name = #{name},
             code = #{code},

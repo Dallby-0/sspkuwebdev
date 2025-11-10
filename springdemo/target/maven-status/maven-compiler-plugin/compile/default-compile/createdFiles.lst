@@ -1,8 +1,11 @@
 com\example\demo\app\service\UserService.class
+com\example\demo\config\MenuConfig.class
 com\example\demo\app\vo\LoginRequest.class
 com\example\demo\HelloController.class
 com\example\demo\app\entity\SystemConfig.class
 com\example\demo\app\controller\AuthController.class
+com\example\demo\app\vo\MenuDTO.class
+com\example\demo\app\controller\MenuController.class
 com\example\demo\app\entity\Team.class
 com\example\demo\config\WebConfig.class
 com\example\demo\app\mapper\UserMapper.class
@@ -24,7 +27,9 @@ com\example\demo\app\service\impl\RoleServiceImpl.class
 com\example\demo\common\JwtUtils.class
 com\example\demo\common\GlobalExceptionHandler.class
 com\example\demo\app\mapper\UserRoleMapper.class
+com\example\demo\app\service\MenuService.class
 com\example\demo\DemoApplication.class
+com\example\demo\app\service\impl\MenuServiceImpl.class
 com\example\demo\app\service\RoleService.class
 com\example\demo\app\controller\PermissionController.class
 com\example\demo\app\service\impl\PermissionServiceImpl.class

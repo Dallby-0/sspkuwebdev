@@ -12,6 +12,7 @@
         <result property="description" column="description"/>
         <result property="createTime" column="create_time"/>
         <result property="updateTime" column="update_time"/>
+        <result property="isDefault" column="is_default"/>
     </resultMap>
 
     <!-- 查询所有角色 -->
@@ -31,8 +32,8 @@
 
     <!-- 创建角色 -->
     <insert id="insert" parameterType="Role">
-        INSERT INTO t_role(name, code, description, create_time, update_time)
-        VALUES(#{name}, #{code}, #{description}, #{createTime}, #{updateTime})
+        INSERT INTO t_role(name, code, description, is_default, create_time, update_time)
+        VALUES(#{name}, #{code}, #{description}, #{isDefault}, #{createTime}, #{updateTime})
     </insert>
 
     <!-- 更新角色 -->
