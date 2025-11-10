@@ -201,6 +201,12 @@ public class AuthController {
      * 记录登录日志
      */
     private void recordLogin(Long userId, HttpServletRequest request, Integer status, String message) {
+        // 如果userId为null，则不记录登录日志
+        if (userId == null) {
+            logger.info("用户不存在，不记录登录日志: {}", message);
+            return;
+        }
+        
         LoginRecord loginRecord = new LoginRecord();
         loginRecord.setUserId(userId);
         loginRecord.setLoginTime(LocalDateTime.now());
