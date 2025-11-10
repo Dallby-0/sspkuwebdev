@@ -4,24 +4,24 @@ import com.example.demo.app.entity.User;
 import com.example.demo.app.service.UserService;
 import com.example.demo.common.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/users")
 public class UserController {
     
     @Autowired
     private UserService userService;
     
-    @GetMapping
+    @RequestMapping("/api/users")
     public ApiResponse getAllUsers() {
         List<User> users = userService.findAll();
         return ApiResponse.success(users);
     }
     
-    @GetMapping("/{id}")
+    @RequestMapping("/api/users/{id}")
     public ApiResponse getUserById(@PathVariable Long id) {
         User user = userService.findById(id);
         if (user == null) {
@@ -30,7 +30,7 @@ public class UserController {
         return ApiResponse.success(user);
     }
     
-    @PostMapping
+    @RequestMapping(value = "/api/users", method = RequestMethod.POST)
     public ApiResponse createUser(@RequestBody User user) {
         boolean result = userService.create(user);
         if (result) {
@@ -39,7 +39,7 @@ public class UserController {
         return ApiResponse.fail(500, "创建失败");
     }
     
-    @PutMapping("/{id}")
+    @RequestMapping(value = "/api/users/{id}", method = RequestMethod.PUT)
     public ApiResponse updateUser(@PathVariable Long id, @RequestBody User user) {
         user.setId(id);
         boolean result = userService.update(user);
@@ -49,7 +49,8 @@ public class UserController {
         return ApiResponse.fail(500, "更新失败");
     }
     
-    @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('SYSTEM_MANAGE')")
+    @RequestMapping(value = "/api/users/{id}", method = RequestMethod.DELETE)
     public ApiResponse deleteUser(@PathVariable Long id) {
         boolean result = userService.delete(id);
         if (result) {
@@ -61,7 +62,7 @@ public class UserController {
     /**
      * 锁定用户
      */
-    @PutMapping("/{id}/lock")
+    @RequestMapping(value = "/api/users/{id}/lock", method = RequestMethod.PUT)
     public ApiResponse lockUser(@PathVariable Long id) {
         User user = userService.findById(id);
         if (user == null) {
@@ -80,7 +81,7 @@ public class UserController {
     /**
      * 解锁用户
      */
-    @PutMapping("/{id}/unlock")
+    @RequestMapping(value = "/api/users/{id}/unlock", method = RequestMethod.PUT)
     public ApiResponse unlockUser(@PathVariable Long id) {
         User user = userService.findById(id);
         if (user == null) {
@@ -95,5 +96,40 @@ public class UserController {
             return ApiResponse.success("用户已解锁");
         }
         return ApiResponse.fail(500, "解锁失败");
+    }
+    
+    /**
+     * 通过用户名删除用户（需要系统管理权限）
+     */
+    @PreAuthorize("hasAuthority('SYSTEM_MANAGE')")
+    @RequestMapping(value = "/api/admin/delete-user", method = RequestMethod.POST)
+    public ApiResponse deleteUserByUsername(@RequestBody DeleteUserRequest request) {
+        // 根据用户名查询用户
+        User user = userService.findByUsername(request.getUsername());
+        if (user == null) {
+            return ApiResponse.fail(404, "用户不存在");
+        }
+        
+        // 执行删除操作
+        boolean result = userService.delete(user.getId());
+        if (result) {
+            return ApiResponse.success("删除成功");
+        }
+        return ApiResponse.fail(500, "删除失败");
+    }
+    
+    /**
+     * 删除用户请求参数类
+     */
+    public static class DeleteUserRequest {
+        private String username;
+        
+        public String getUsername() {
+            return username;
+        }
+        
+        public void setUsername(String username) {
+            this.username = username;
+        }
     }
 }

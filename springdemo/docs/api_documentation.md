@@ -94,6 +94,34 @@
   - 400: 用户名已存在
   - 500: 注册失败
 
+### 1.3 根据token获取用户信息
+
+- **接口地址**：`/api/user/info`
+- **请求方法**：`GET`
+- **请求参数**：无（需要在请求头中包含有效的JWT Token）
+- **返回值**：
+  ```json
+  {
+    "code": 200,
+    "message": "success",
+    "data": {
+      "id": 1,                     // 用户ID
+      "username": "string",       // 用户名
+      "nickname": "string",       // 昵称
+      "email": "string",          // 邮箱
+      "avatar": "string",         // 头像URL
+      "status": 1,                 // 状态(1:正常, 0:锁定)
+      "lastLoginTime": "2025-11-10T16:14:28", // 最后登录时间
+      "permissions": ["string"]   // 权限列表
+    },
+    "timestamp": 1731216868123
+  }
+  ```
+- **错误响应**：
+  - 401: 用户未认证
+  - 404: 用户不存在
+  - 500: 获取用户信息失败
+
 ## 2. 用户管理接口
 
 ### 2.1 获取所有用户

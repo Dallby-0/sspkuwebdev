@@ -1,47 +1,84 @@
 import { createRouter, createWebHistory } from 'vue-router'
-const Login = () => import('@/views/LoginView.vue')
-const Home = () => import('@/views/HomeView.vue')
-const Dashboard = () => import('@/views/dashboard/index.vue')
-const UserManage = () => import('@/views/user/index.vue')
-const RoleManage = () => import('@/views/role/index.vue')
-const ContentManage = () => import('@/views/content/index.vue')
-const Statistics = () => import('@/views/statistics/index.vue')
+import LoginView from '../views/LoginView.vue'
+import Layout from '../components/Layout.vue'
+import { http } from '../utils/http.js'
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/', redirect: '/dashboard' },
-    { path: '/login', name: 'login', component: Login, meta: { requiresAuth: false } },
-    // 主布局路由，包含所有需要登录的页面
+    {      path: '/',      redirect: '/home'    },
+    {
+      path: '/login',
+      name: 'login',
+      component: LoginView
+    },
+    // 主布局路由
     {
       path: '/',
-      component: Home,
-      meta: { requiresAuth: true },
+      component: Layout,
       children: [
-        { path: '/dashboard', name: 'dashboard', component: Dashboard },
-        { path: '/users', name: 'users', component: UserManage },
-        { path: '/roles', name: 'roles', component: RoleManage },
-        { path: '/content', name: 'content', component: ContentManage },
-        { path: '/statistics', name: 'statistics', component: Statistics }
+        {
+          path: 'home',
+          name: 'home',
+          component: () => import('../views/HomeView.vue'),
+          meta: { title: '首页' }
+        },
+        {
+          path: 'app',
+          name: 'app',
+          component: () => import('../views/app/AppList.vue'),
+          meta: { title: '应用列表' }
+        },
+        {
+          path: 'profile',
+          name: 'profile',
+          component: () => import('../views/profile/index.vue'),
+          meta: { title: '个人中心' }
+        },
+        {
+          path: 'system',
+          name: 'system',
+          component: () => import('../views/system/index.vue'),
+          meta: { title: '系统管理' }
+        }
       ]
-    }
-  ],
+    },
+    // 保留原有的apps路由作为兼容
+    {      path: '/apps',      redirect: '/app'    },
+    // 从dashboard重定向到home
+    {      path: '/dashboard',      redirect: '/home'    }
+  ]
 })
 
-// 路由守卫：检查token是否存在
-router.beforeEach((to, from, next) => {
-  const requiresAuth = to.meta.requiresAuth !== false
-  const hasToken = localStorage.getItem('token')
+// 导航守卫：检查登录状态
+router.beforeEach(async (to, from, next) => {
+  // 白名单路由，不需要登录
+  const whiteList = ['/login']
   
-  if (requiresAuth && !hasToken) {
-    // 需要登录但没有token，重定向到登录页
-    next({ name: 'login', query: { redirect: to.fullPath } })
-  } else if (to.name === 'login' && hasToken) {
-    // 已登录但访问登录页，重定向到首页
-    next({ path: '/dashboard' })
-  } else {
-    // 正常访问
+  // 获取本地存储的token
+  const token = localStorage.getItem('token')
+  
+  // 如果访问登录页，直接放行
+  if (whiteList.includes(to.path)) {
     next()
+    return
+  }
+  
+  // 如果没有token，重定向到登录页
+  if (!token) {
+    next('/login')
+    return
+  }
+  
+  try {
+    // 验证token是否有效（这里可以调用后端验证接口）
+    // 由于是模拟环境，我们暂时认为有token就是有效的
+    // 实际项目中应该调用token验证接口
+    next()
+  } catch (error) {
+    // token无效，清除token并重定向到登录页
+    localStorage.removeItem('token')
+    next('/login')
   }
 })
 

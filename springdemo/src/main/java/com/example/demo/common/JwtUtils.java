@@ -6,6 +6,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -30,8 +33,23 @@ public class JwtUtils {
     // 获取或创建安全密钥
     private SecretKey getSecretKey() {
         if (secretKey == null) {
-            // 使用Keys.secretKeyFor方法创建一个符合HS512要求的密钥
-            secretKey = Keys.secretKeyFor(SignatureAlgorithm.HS512);
+            // 使用配置文件中的密钥，如果长度不够则进行处理
+            // 注意：HS512算法需要至少512位（64字节）的密钥
+            if (jwtSecret != null && jwtSecret.length() >= 64) {
+                // 密钥足够长，直接使用
+                secretKey = Keys.hmacShaKeyFor(jwtSecret.getBytes());
+            } else {
+                // 密钥不够长，生成一个基于配置密钥的安全密钥
+                // 这确保了即使配置文件中的密钥较短，也能生成一个安全的密钥
+                try {
+                    MessageDigest md = MessageDigest.getInstance("SHA-512");
+                    byte[] keyBytes = md.digest(jwtSecret.getBytes(StandardCharsets.UTF_8));
+                    secretKey = Keys.hmacShaKeyFor(keyBytes);
+                } catch (NoSuchAlgorithmException e) {
+                    // 如果SHA-512不可用，则回退到创建一个新的随机密钥
+                    secretKey = Keys.secretKeyFor(SignatureAlgorithm.HS512);
+                }
+            }
         }
         return secretKey;
     }

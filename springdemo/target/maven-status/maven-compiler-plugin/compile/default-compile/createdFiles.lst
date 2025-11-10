@@ -52,3 +52,4 @@ com\example\demo\app\service\impl\UserDetailsServiceImpl.class
 com\example\demo\app\entity\TeamMember.class
 com\example\demo\app\mapper\LoginRecordMapper.class
 com\example\demo\common\BusinessException.class
+com\example\demo\app\controller\UserInfoController.class

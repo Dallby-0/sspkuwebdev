@@ -19,7 +19,6 @@ mybatis:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 打印 SQL 语句到控制台
 
 # 菜单配置
-# 菜单配置
 menu:
   accessible-menus:
     # 超级管理员可访问的菜单ID列表
@@ -40,28 +39,25 @@ menu:
       - 4
       - 5
       - 6
+      - 7
     # 团队负责人可访问的菜单ID列表
     team-leader:
       - 1
       - 2
       - 3
-      - 5
-      - 7
+      - 4
       - 8
     # 团队管理员可访问的菜单ID列表
     team-admin:
       - 1
       - 2
       - 3
-      - 5
-      - 7
+      - 8
     # 普通用户可访问的菜单ID列表
     user:
       - 1
       - 2
       - 3
-      - 5
-      - 7
 
 server:
   port: 8080

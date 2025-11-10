@@ -2,7 +2,9 @@ package com.example.demo.app.controller;
 
 import com.example.demo.app.entity.LoginRecord;
 import com.example.demo.app.entity.User;
+import com.example.demo.app.entity.UserRole;
 import com.example.demo.app.mapper.LoginRecordMapper;
+import com.example.demo.app.mapper.UserRoleMapper;
 import com.example.demo.app.service.UserService;
 import com.example.demo.app.vo.LoginRequest;
 import com.example.demo.app.vo.LoginResponse;
@@ -47,6 +49,9 @@ public class AuthController {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private UserRoleMapper userRoleMapper;
 
     /**
      * 用户登录接口
@@ -175,6 +180,14 @@ public class AuthController {
             // 保存用户
             boolean result = userService.create(newUser);
             if (result) {
+                // 注册成功后，为用户分配默认角色（role_id=2）
+                User savedUser = userService.findByUsername(newUser.getUsername());
+                if (savedUser != null) {
+                    UserRole userRole = new UserRole(savedUser.getId(), 2L);
+                    userRoleMapper.insert(userRole);
+                    logger.info("为用户 {} 分配默认角色成功，角色ID: {}", savedUser.getUsername(), 2L);
+                }
+                
                 return ApiResponse.success("注册成功");
             } else {
                 return ApiResponse.fail(500, "注册失败，请稍后重试");

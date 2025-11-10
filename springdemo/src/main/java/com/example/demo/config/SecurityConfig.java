@@ -64,6 +64,11 @@ public class SecurityConfig {
                     response.setStatus(401);
                     response.getWriter().write("Unauthorized");
                 })
+                // 权限被拒绝返回403
+                .accessDeniedHandler((request, response, accessDeniedException) -> {
+                    response.setStatus(403);
+                    response.getWriter().write("Forbidden");
+                })
             )
             // 禁用会话（使用无状态的JWT认证）
             .sessionManagement(session -> session

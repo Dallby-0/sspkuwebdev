@@ -1,6 +1,7 @@
 package com.example.demo.common;
 
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -25,6 +26,12 @@ public class GlobalExceptionHandler {
     })
     public ApiResponse<Void> handleBadRequest(Exception ex) {
         return ApiResponse.fail(40000, ex.getMessage());
+    }
+
+    // 403：权限不足
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    public ApiResponse<Void> handleAuthorizationDenied(AuthorizationDeniedException ex) {
+        return ApiResponse.fail(40300, "权限不足");
     }
 
     // 404（Spring 6.1+ / Boot 3.2+ 默认抛出）

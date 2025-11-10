@@ -59,17 +59,12 @@ public class MenuServiceImpl implements MenuService {
      * @return 用户类型字符串
      */
     private String getUserType(Long userId) {
+        System.out.println("UserId: " + userId);
         // 根据用户角色判断用户类型
         Set<Long> roleIds = userService.getUserRoleIds(userId);
         if (roleIds.contains(1L)) { // 角色ID为1的是超级管理员
             return "super-admin";
-        } else if (roleIds.contains(2L)) { // 角色ID为2的是系统管理员
-            return "system-admin";
-        } else if (roleIds.contains(3L)) { // 角色ID为3的是团队负责人
-            return "team-leader";
-        } else if (roleIds.contains(4L)) { // 角色ID为4的是团队管理员
-            return "team-admin";
-        } else {
+        }else {//普通用户是2
             // 默认返回普通用户类型
             return "user";
         }
@@ -81,6 +76,7 @@ public class MenuServiceImpl implements MenuService {
      * @return 菜单ID列表
      */
     private List<Long> getAccessibleMenuIds(String userType) {
+        System.out.println("UserType: " + userType);
         // 从配置中获取该用户类型可访问的菜单ID列表
         List<Long> menuIds = menuConfig.getAccessibleMenus().get(userType);
         if (menuIds == null) {

@@ -130,3 +130,13 @@ VALUES ('testuser', 'testuser@example.com', '$2a$10$h9eJ3YgU3nqIeK5Kd3K2Oe7QZ8W9
 INSERT INTO `t_user_role` (`user_id`, `role_id`)
 SELECT u.id, r.id FROM `t_user` u, `t_role` r
 WHERE u.username = 'testuser' AND r.code = 'REGULAR_USER';
+
+-- 插入示例数据
+INSERT INTO t_app(name, description, full_description, avatar, category, price, rating, downloads, reviews, author, published_at)
+VALUES
+('智能客服助手', '基于大语言模型的智能客服系统，支持多轮对话和知识库检索',
+ '这是一个功能强大的智能客服系统，能够理解用户意图，提供准确回答。支持多轮对话、知识库检索、情感分析等功能。',
+ 'https://via.placeholder.com/80x80', 'customer-service', 0.00, 4.8, 1200, 156, 'AI团队', '2024-01-15'),
+('内容创作大师', 'AI驱动的内容生成和优化工具，支持多种文体创作',
+ '专业的内容创作工具，利用AI技术帮助用户快速生成高质量内容。支持文章、广告文案、社交媒体内容等多种文体的创作和优化。',
+ 'https://via.placeholder.com/80x80', 'content-creation', 0.00, 4.9, 980, 123, '创作工坊', '2024-01-10');

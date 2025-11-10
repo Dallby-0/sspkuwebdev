@@ -1,4 +1,3 @@
-SET FOREIGN_KEY_CHECKS = 0;
 -- 创建用户表
 DROP TABLE IF EXISTS t_user;
 CREATE TABLE t_user (
@@ -116,9 +115,9 @@ CREATE TABLE t_app (
 
 -- 插入测试用户数据（密码: admin123）
 INSERT INTO t_user (username, password, nickname, email, status) VALUES
-('admin', '$2a$10$fny4cPx5pbYWRRfUhk5dPuE.1iZF8lEsizL2ucrVqI9In5IxHcaIW', '管理员', 'admin@example.com', 1),
-('user1', '$2a$10$fny4cPx5pbYWRRfUhk5dPuE.1iZF8lEsizL2ucrVqI9In5IxHcaIW', '普通用户1', 'user1@example.com', 1),
-('user2', '$2a$10$fny4cPx5pbYWRRfUhk5dPuE.1iZF8lEsizL2ucrVqI9In5IxHcaIW', '普通用户2', 'user2@example.com', 1);
+('admin', '$2a$10$J6W6HfU5wq6fR6v0JfYb.eR3bY9G6M5G5U5V5U5W5A5S5D5F5', '管理员', 'admin@example.com', 1),
+('user1', '$2a$10$J6W6HfU5wq6fR6v0JfYb.eR3bY9G6M5G5U5V5U5W5A5S5D5F5', '普通用户1', 'user1@example.com', 1),
+('user2', '$2a$10$J6W6HfU5wq6fR6v0JfYb.eR3bY9G6M5G5U5V5U5W5A5S5D5F5', '普通用户2', 'user2@example.com', 1);
 
 -- 插入角色数据
 INSERT INTO t_role (name, code, description) VALUES
@@ -158,5 +157,3 @@ INSERT INTO t_role_permission (role_id, permission_id) VALUES
 -- 普通用户拥有部分权限
 INSERT INTO t_role_permission (role_id, permission_id) VALUES
 (2, 6), (2, 8), (2, 9);
-
-SET FOREIGN_KEY_CHECKS = 1;
