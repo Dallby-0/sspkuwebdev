@@ -1,10 +1,10 @@
 package com.example.demo.app.service.impl;
 
-import com.example.demo.app.entity.Permission;
-import com.example.demo.app.mapper.PermissionMapper;
+import com.example.demo.auth.entity.Permission;
+import com.example.demo.auth.mapper.PermissionMapper;
 import com.example.demo.app.mapper.UserRoleMapper;
 import com.example.demo.app.service.MenuService;
-import com.example.demo.app.service.UserService;
+import com.example.demo.auth.service.UserService;
 import com.example.demo.app.vo.MenuDTO;
 import com.example.demo.config.MenuConfig;
 import org.springframework.beans.BeanUtils;

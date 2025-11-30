@@ -1,7 +1,7 @@
 package com.example.demo.controller;
 
-import com.example.demo.app.entity.User;
-import com.example.demo.app.service.UserService;
+import com.example.demo.auth.entity.User;
+import com.example.demo.auth.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,8 +1,8 @@
 package com.example.demo.app.controller;
 
-import com.example.demo.app.entity.User;
+import com.example.demo.auth.entity.User;
 import com.example.demo.app.service.MenuService;
-import com.example.demo.app.service.UserService;
+import com.example.demo.auth.service.UserService;
 import com.example.demo.app.vo.MenuDTO;
 import com.example.demo.common.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,0 +1,73 @@
+package com.example.demo.app.controller;
+
+import com.example.demo.app.service.MenuService;
+import com.example.demo.app.vo.MenuDTO;
+import com.example.demo.common.ApiResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+/**
+ * 菜单控制器，提供菜单相关接口
+ */
+@RestController
+@RequestMapping("/api/menus")
+public class MenuController {
+
+    @Autowired
+    private MenuService menuService;
+
+    /**
+     * 获取当前登录用户的菜单列表
+     * @return 用户可访问的菜单列表
+     */
+    @GetMapping("/current")
+    public ApiResponse getCurrentUserMenus() {
+        try {
+            // 从安全上下文中获取当前认证信息
+            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+            if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getPrincipal())) {
+                return ApiResponse.fail(401, "用户未认证");
+            }
+
+            // 获取用户详细信息
+            UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+            String username = userDetails.getUsername();
+
+            // 这里我们假设已经有一个方法可以根据用户名获取用户ID
+            // 实际应用中，可能需要调用UserService来获取用户ID
+            // 为了简化实现，这里我们假设用户ID是从JWT token中提取的
+            // 或者可以通过扩展UserDetails来存储用户ID
+            // 注意：这是一个简化的实现，实际应用中应该有更完善的用户信息管理
+            Long userId = getUserIdByUsername(username);
+
+            // 调用菜单服务获取用户菜单
+            List<MenuDTO> menus = menuService.getUserMenus(userId);
+
+            return ApiResponse.success(menus);
+        } catch (Exception e) {
+            return ApiResponse.fail(500, "获取菜单失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 根据用户名获取用户ID
+     * 注意：这是一个简化的实现，实际应用中应该通过UserService来获取
+     */
+    private Long getUserIdByUsername(String username) {
+        // 实际应用中，应该调用UserService.findByUsername()方法获取用户信息
+        // 然后返回用户ID
+        // 这里为了简化，我们假设admin用户的ID是1，其他用户的ID是2
+        if ("admin".equals(username)) {
+            return 1L;
+        } else {
+            return 2L;
+        }
+    }
+}
