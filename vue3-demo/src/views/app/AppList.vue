@@ -181,10 +181,11 @@ function handleSort() {
   // 排序逻辑在计算属性中处理
 }
 
-// 查看应用详情
+// 查看应用详情 - 跳转到聊天界面
 function viewAppDetail(appId) {
-  // 如果有应用详情页，可以跳转到详情页
-  // router.push(`/app/detail/${appId}`)
+  console.log('[DEBUG] viewAppDetail called with appId:', appId)
+  // 跳转到聊天界面，传递应用ID
+  router.push({ path: '/chat', query: { appId } })
 }
 
 onMounted(() => {

@@ -24,10 +24,10 @@ def test_login_failure():
         "password": "wrongpassword"
     })
     
-    # 登录失败应该返回401状态码或在响应体中有错误代码
+    # 登录失败应该返回401状态码
     success = (status_code == 401)
     if isinstance(response, dict) and "code" in response:
-        success = response["code"] == 401
+        success = success and (response["code"] in [401])
     
     return print_test_result("test_login_failure", success)
 
@@ -52,10 +52,10 @@ def test_register_existing_user():
         "password": "anypassword"
     })
     
-    # 注册已存在用户应该返回400状态码或在响应体中有错误代码
+    # 注册已存在用户应该返回400状态码
     success = (status_code == 400)
     if isinstance(response, dict) and "code" in response:
-        success = response["code"] == 400
+        success = success and (response["code"] == 400)
     
     return print_test_result("test_register_existing_user", success)
 

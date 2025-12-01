@@ -5,7 +5,11 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-@MapperScan({"com.example.demo.app.mapper", "com.example.demo.auth.mapper"})
+@MapperScan({
+    "com.example.demo.auth.mapper",
+    "com.example.demo.app.mapper",
+    "com.example.demo.chat.mapper"
+})
 public class DemoApplication {
 
     public static void main(String[] args) {

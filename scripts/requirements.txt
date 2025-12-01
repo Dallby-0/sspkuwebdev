@@ -1,2 +1,0 @@
-# Python依赖包列表
-requests>=2.25.0

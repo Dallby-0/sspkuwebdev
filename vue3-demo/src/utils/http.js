@@ -225,7 +225,7 @@ http.interceptors.response.use(
     const payload = response.data
     // 按后端统一结构解包
     if (payload && typeof payload === 'object' && 'code' in payload && 'data' in payload) {
-      if (payload.code === 200) return payload.data
+      if (payload.code === 200 || payload.code === 0) return payload.data
       const err = new Error(payload.message || '业务失败')
       err.code = payload.code
       err.response = response

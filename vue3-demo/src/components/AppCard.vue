@@ -10,6 +10,7 @@ const emit = defineEmits(['click'])
 
 // 处理卡片点击事件
 function handleCardClick() {
+  console.log('[DEBUG] AppCard clicked, emitting click event')
   emit('click')
 }
 
@@ -23,63 +24,161 @@ const avatarUrl = computed(() => {
   // 移除可能存在的额外空格和反引号
   return url.replace(/[`\s]/g, '') || 'https://via.placeholder.com/80x80'
 })
-</script>
+</script> 
 
 <template>
-  <article
-    class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,0.02)]
-           hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus-within:shadow-md cursor-pointer"
-    role="button" tabindex="0" :aria-label="app.name"
+  <button
+    class="app-card-button"
     @click="handleCardClick"
   >
-    <div class="flex items-start gap-4">
-      <img :src="avatarUrl" :alt="app.name" loading="lazy"
-           class="size-14 rounded-xl object-cover ring-1 ring-slate-100" />
-
-      <div class="min-w-0 flex-1">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="font-semibold truncate pr-2 text-slate-900">{{ app.name }}</h3>
-          <span
-            class="text-xs px-2 py-0.5 rounded-full ring-1"
-            :class="isFree
-              ? 'bg-emerald-50 text-emerald-700 ring-emerald-100'
-              : 'bg-amber-50 text-amber-700 ring-amber-100'"
-          >
-            {{ priceLabel }}
-          </span>
-        </div>
-
-        <p class="mt-1 text-sm text-slate-600 line-clamp-2">{{ app.description }}</p>
-
-        <div class="mt-2 flex flex-wrap items-center gap-3">
-          <el-rate :model-value="app.rating" disabled show-score score-template="{value}" class="!text-yellow-400" />
-          <div class="text-xs text-slate-500 flex items-center gap-1" aria-label="下载量">
-            <el-icon><Download /></el-icon>{{ app.downloads }}
+    <el-card
+      class="app-card"
+      shadow="hover"
+      border="0"
+    >
+      <template #header>
+        <div class="card-header">
+          <img :src="avatarUrl" :alt="app.name"
+               class="avatar"
+          />
+          <div class="header-info">
+            <h3 class="app-name">{{ app.name }}</h3>
+            <el-tag :type="isFree ? 'success' : 'warning'" size="small">
+              {{ priceLabel }}
+            </el-tag>
           </div>
-          <div class="text-xs text-slate-500 flex items-center gap-1" aria-label="评价数">
-            <el-icon><ChatDotSquare /></el-icon>{{ app.reviews }}
+        </div>
+      </template>
+      
+      <div class="card-content">
+        <p class="description">{{ app.description }}</p>
+        
+        <div class="metrics">
+          <el-rate :model-value="app.rating" disabled show-score score-template="{value}" />
+          <div class="metric-item">
+            <el-icon><Download /></el-icon>
+            <span>{{ app.downloads }}</span>
+          </div>
+          <div class="metric-item">
+            <el-icon><ChatDotSquare /></el-icon>
+            <span>{{ app.reviews }}</span>
           </div>
         </div>
         
-        <!-- 添加作者信息显示 -->
-        <div v-if="app.author" class="mt-2 flex items-center gap-1 text-xs text-slate-500">
+        <div v-if="app.author" class="author">
           <el-icon><User /></el-icon>
           <span>作者: {{ app.author }}</span>
         </div>
         
-        <!-- 添加发布时间显示 -->
-        <div v-if="app.publishedAt" class="mt-1 text-xs text-slate-400">
+        <div v-if="app.publishedAt" class="published-at">
           发布于: {{ new Date(app.publishedAt).toLocaleDateString() }}
         </div>
-
-        <div v-if="app.tags && app.tags.length" class="mt-3 flex flex-wrap gap-2">
+        
+        <div v-if="app.tags && app.tags.length" class="tags">
           <el-tag v-for="t in app.tags" :key="t" size="small" effect="plain" type="info" round>{{ t }}</el-tag>
         </div>
       </div>
-    </div>
-  </article>
+    </el-card>
+  </button>
 </template>
 
 <style scoped>
-.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.app-card-button {
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.app-card-button:hover {
+  transform: translateY(-2px);
+}
+
+.app-card {
+  height: 100%;
+  border: 1px solid #ebeef5;
+  border-radius: 4px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.header-info {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
+}
+
+.card-content {
+  padding: 12px 0 0 0;
+}
+
+.description {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #606266;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #909399;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #909399;
+  margin-bottom: 8px;
+}
+
+.published-at {
+  font-size: 12px;
+  color: #c0c4cc;
+  margin-bottom: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 </style>

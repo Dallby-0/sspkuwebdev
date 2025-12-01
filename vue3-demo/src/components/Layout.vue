@@ -133,17 +133,46 @@ const fetchMenus = async () => {
     console.log('菜单响应:', response)
     
     // 完全根据获取的内容显示，只确保是数组
+    let menus = []
     if (Array.isArray(response)) {
-      menuList.value = response
-      console.log('设置的菜单列表:', menuList.value)
+      // 过滤掉聊天菜单，只允许通过应用卡片进入聊天
+      menus = response.filter(item => item.path !== '/chat')
+      console.log('设置的菜单列表:', menus)
     } else {
       console.warn('菜单数据格式不正确，期望数组:', response)
-      menuList.value = []
+      menus = []
     }
+    
+    menuList.value = menus
   } catch (error) {
     console.error('获取菜单失败:', error)
-    // 出错时显示空菜单，不使用备用内容
-    menuList.value = []
+    // 出错时显示默认菜单，不包括聊天选项
+    menuList.value = [
+      {
+        id: 'home',
+        name: '首页',
+        path: '/home',
+        icon: 'Home'
+      },
+      {
+        id: 'app',
+        name: '应用',
+        path: '/app',
+        icon: 'Appstore'
+      },
+      {
+        id: 'profile',
+        name: '个人中心',
+        path: '/profile',
+        icon: 'User'
+      },
+      {
+        id: 'system',
+        name: '系统管理',
+        path: '/system',
+        icon: 'Setting'
+      }
+    ]
   }
 }
 

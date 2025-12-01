@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.chat.mapper.ChatMessageMapper">
+
+    <!-- 结果映射：定义数据库字段与 Java 属性的对应关系 -->
+    <resultMap id="ChatMessageResultMap" type="com.example.demo.chat.entity.ChatMessage">
+        <id property="id" column="id"/>
+        <result property="sessionId" column="session_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="role" column="role"/>
+        <result property="content" column="content"/>
+        <result property="messageType" column="message_type"/>
+        <result property="status" column="status"/>
+        <result property="tokenUsage" column="token_usage"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="isDeleted" column="is_deleted"/>
+    </resultMap>
+
+    <!-- 插入消息 -->
+    <insert id="insert" parameterType="com.example.demo.chat.entity.ChatMessage" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO chat_message(session_id, user_id, role, content, message_type, status, token_usage, created_at, updated_at, is_deleted)
+        VALUES(#{sessionId}, #{userId}, #{role}, #{content}, #{messageType}, #{status}, #{tokenUsage}, #{createdAt}, #{updatedAt}, #{isDeleted})
+    </insert>
+
+    <!-- 更新消息 -->
+    <update id="update" parameterType="com.example.demo.chat.entity.ChatMessage">
+        UPDATE chat_message
+        SET content = #{content},
+            status = #{status},
+            token_usage = #{tokenUsage},
+            updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID查询消息 -->
+    <select id="findById" resultMap="ChatMessageResultMap">
+        SELECT * FROM chat_message WHERE id = #{id} AND is_deleted = 0
+    </select>
+
+    <!-- 根据会话ID查询消息列表 -->
+    <select id="findBySessionId" resultMap="ChatMessageResultMap">
+        SELECT * FROM chat_message 
+        WHERE session_id = #{sessionId} 
+        AND is_deleted = 0
+        ORDER BY created_at ASC
+    </select>
+
+    <!-- 根据会话ID查询最新消息 -->
+    <select id="findLatestBySessionId" resultMap="ChatMessageResultMap">
+        SELECT * FROM chat_message 
+        WHERE session_id = #{sessionId} 
+        AND is_deleted = 0
+        ORDER BY created_at DESC
+        LIMIT 1
+    </select>
+
+    <!-- 查询会话中的消息数量 -->
+    <select id="countBySessionId" resultType="int">
+        SELECT COUNT(*) FROM chat_message 
+        WHERE session_id = #{sessionId} 
+        AND is_deleted = 0
+    </select>
+</mapper>

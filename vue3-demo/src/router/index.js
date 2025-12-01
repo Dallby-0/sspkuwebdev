@@ -40,6 +40,19 @@ const router = createRouter({
           name: 'system',
           component: () => import('../views/system/index.vue'),
           meta: { title: '系统管理' }
+        },
+        {
+          path: 'chat',
+          name: 'chat',
+          component: () => import('../views/ChatView.vue'),
+          meta: { title: '聊天' }
+        },
+        // 应用跳转聊天界面
+        {
+          path: 'app/chat/:appId',
+          name: 'appChat',
+          component: () => import('../views/ChatView.vue'),
+          meta: { title: '应用聊天' }
         }
       ]
     },

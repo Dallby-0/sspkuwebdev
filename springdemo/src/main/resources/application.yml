@@ -12,8 +12,8 @@ jwt:
 
 # MyBatis 配置
 mybatis:
-  mapper-locations: classpath:mapper/**/*.xml  # Mapper XML 文件位置（包括子目录）
-  type-aliases-package: com.example.demo.app.entity,com.example.demo.auth.entity  # 实体类包路径，简化 XML 中的类型引用
+  mapper-locations: classpath:mapper/**/*.xml  # 修改为扫描子目录
+  type-aliases-package: com.example.demo.app.entity,com.example.demo.auth.entity,com.example.demo.chat.entity  # 添加auth和chat实体类包路径
   configuration:
     map-underscore-to-camel-case: true  # 数据库下划线字段自动映射为 Java 驼峰属性
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 打印 SQL 语句到控制台
