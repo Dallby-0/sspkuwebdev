@@ -1,17 +1,18 @@
 <script setup>
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { Download, ChatDotSquare, User } from '@element-plus/icons-vue'
 
 // 修改prop名称为app，与父组件传递的保持一致
 const props = defineProps({ app: { type: Object, required: true } })
 
-// 定义事件，用于传递点击事件给父组件
-const emit = defineEmits(['click'])
+const router = useRouter()
 
 // 处理卡片点击事件
 function handleCardClick() {
-  console.log('[DEBUG] AppCard clicked, emitting click event')
-  emit('click')
+  console.log('[DEBUG] AppCard clicked, appId:', props.app.id)
+  // 直接跳转到聊天界面，传递应用ID
+  router.push({ path: '/chat', query: { appId: props.app.id } })
 }
 
 // 计算属性
@@ -27,81 +28,70 @@ const avatarUrl = computed(() => {
 </script> 
 
 <template>
-  <button
-    class="app-card-button"
+  <el-card
+    class="app-card"
+    shadow="hover"
+    border="0"
     @click="handleCardClick"
+    style="cursor: pointer; transition: all 0.3s;"
   >
-    <el-card
-      class="app-card"
-      shadow="hover"
-      border="0"
-    >
-      <template #header>
-        <div class="card-header">
-          <img :src="avatarUrl" :alt="app.name"
-               class="avatar"
-          />
-          <div class="header-info">
-            <h3 class="app-name">{{ app.name }}</h3>
-            <el-tag :type="isFree ? 'success' : 'warning'" size="small">
-              {{ priceLabel }}
-            </el-tag>
-          </div>
-        </div>
-      </template>
-      
-      <div class="card-content">
-        <p class="description">{{ app.description }}</p>
-        
-        <div class="metrics">
-          <el-rate :model-value="app.rating" disabled show-score score-template="{value}" />
-          <div class="metric-item">
-            <el-icon><Download /></el-icon>
-            <span>{{ app.downloads }}</span>
-          </div>
-          <div class="metric-item">
-            <el-icon><ChatDotSquare /></el-icon>
-            <span>{{ app.reviews }}</span>
-          </div>
-        </div>
-        
-        <div v-if="app.author" class="author">
-          <el-icon><User /></el-icon>
-          <span>作者: {{ app.author }}</span>
-        </div>
-        
-        <div v-if="app.publishedAt" class="published-at">
-          发布于: {{ new Date(app.publishedAt).toLocaleDateString() }}
-        </div>
-        
-        <div v-if="app.tags && app.tags.length" class="tags">
-          <el-tag v-for="t in app.tags" :key="t" size="small" effect="plain" type="info" round>{{ t }}</el-tag>
+    <template #header>
+      <div class="card-header">
+        <img :src="avatarUrl" :alt="app.name"
+             class="avatar"
+        />
+        <div class="header-info">
+          <h3 class="app-name">{{ app.name }}</h3>
+          <el-tag :type="isFree ? 'success' : 'warning'" size="small">
+            {{ priceLabel }}
+          </el-tag>
         </div>
       </div>
-    </el-card>
-  </button>
+    </template>
+    
+    <div class="card-content">
+      <p class="description">{{ app.description }}</p>
+      
+      <div class="metrics">
+        <el-rate :model-value="app.rating" disabled show-score score-template="{value}" />
+        <div class="metric-item">
+          <el-icon><Download /></el-icon>
+          <span>{{ app.downloads }}</span>
+        </div>
+        <div class="metric-item">
+          <el-icon><ChatDotSquare /></el-icon>
+          <span>{{ app.reviews }}</span>
+        </div>
+      </div>
+      
+      <div v-if="app.author" class="author">
+        <el-icon><User /></el-icon>
+        <span>作者: {{ app.author }}</span>
+      </div>
+      
+      <div v-if="app.publishedAt" class="published-at">
+        发布于: {{ new Date(app.publishedAt).toLocaleDateString() }}
+      </div>
+      
+      <div v-if="app.tags && app.tags.length" class="tags">
+        <el-tag v-for="t in app.tags" :key="t" size="small" effect="plain" type="info" round>{{ t }}</el-tag>
+      </div>
+    </div>
+  </el-card>
 </template>
 
 <style scoped>
-.app-card-button {
-  cursor: pointer;
-  transition: all 0.3s;
-  display: inline-block;
-  width: 100%;
-  border: none;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-}
-
-.app-card-button:hover {
-  transform: translateY(-2px);
-}
-
 .app-card {
   height: 100%;
   border: 1px solid #ebeef5;
   border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.app-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .card-header {

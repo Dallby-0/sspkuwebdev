@@ -4,6 +4,10 @@ spring:
     username: demo_user
     password: demo_pass_123
     driver-class-name: com.mysql.cj.jdbc.Driver
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.http.client.HttpClientAutoConfiguration
+      - org.springframework.boot.autoconfigure.web.client.RestClientAutoConfiguration
 
 # JWT配置
 jwt:
@@ -61,3 +65,19 @@ menu:
 
 server:
   port: 8080
+
+# AI配置
+ai:
+  hunyuan:
+    # API端点（OpenAI兼容接口）
+    endpoint: https://api.hunyuan.cloud.tencent.com/v1/chat/completions
+    # API密钥（实际使用时需要替换为真实的密钥）
+    api-key: sk-1VezB3P359mVBoA9SNa1gtlkkL9KuR0dCavrpcqjNGPy6oG5
+    # 默认模型名称
+    default-model: hunyuan-turbos-latest
+    # 最大生成token数
+    max-tokens: 1000
+    # 温度参数
+    temperature: 0.7
+    # 超时时间（毫秒）
+    timeout: 60000

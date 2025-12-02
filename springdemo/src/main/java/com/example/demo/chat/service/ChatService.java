@@ -20,7 +20,7 @@ public class ChatService {
     private ChatMessageService messageService;
 
     @Autowired
-    private AIService aiService;
+    private ChatAIService aiService;
 
     /**
      * 处理聊天请求

@@ -37,11 +37,6 @@ public class ChatController {
         // 使用SecurityUtils获取当前用户ID
         Long userId = SecurityUtils.getCurrentUserId();
         
-        // 检查用户是否已认证
-        if (userId == null) {
-            return new ApiResponse<>(401, "用户未认证，请先登录", null);
-        }
-        
         ChatMessageDTO response = chatService.processChat(request, userId);
         return ApiResponse.ok(response);
     }
@@ -53,11 +48,6 @@ public class ChatController {
     public ApiResponse<List<ChatSessionDTO>> getSessions() {
         // 使用SecurityUtils获取当前用户ID
         Long userId = SecurityUtils.getCurrentUserId();
-        
-        // 检查用户是否已认证
-        if (userId == null) {
-            return new ApiResponse<>(401, "用户未认证，请先登录", null);
-        }
         
         List<ChatSessionDTO> sessions = sessionService.getUserSessions(userId);
         return ApiResponse.ok(sessions);

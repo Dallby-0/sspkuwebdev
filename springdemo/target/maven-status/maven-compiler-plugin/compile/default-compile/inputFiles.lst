@@ -1,3 +1,13 @@
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\ai\client\AIClient.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\ai\client\HunyuanClient.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\ai\config\AiConfig.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\ai\dto\AiChatRequest.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\ai\dto\AiChatResponse.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\ai\dto\AIRequestDTO.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\ai\dto\AIResponseDTO.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\ai\dto\Message.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\ai\service\AiService.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\ai\service\AIServiceImpl.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\app\AppController.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\app\AppRawController.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\app\controller\MenuController.java
@@ -18,6 +28,7 @@ C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\auth\contro
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\auth\dto\LoginRequest.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\auth\dto\LoginResponse.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\auth\dto\RegisterRequest.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\auth\entity\CustomUserDetails.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\auth\entity\LoginRecord.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\auth\entity\Permission.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\auth\entity\Role.java
@@ -46,7 +57,7 @@ C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\chat\entity
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\chat\entity\ChatSession.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\chat\mapper\ChatMessageMapper.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\chat\mapper\ChatSessionMapper.java
-C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\chat\service\AIService.java
+C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\chat\service\ChatAIService.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\chat\service\ChatMessageService.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\chat\service\ChatService.java
 C:\Users\dallb\sspkuwebdev\springdemo\src\main\java\com\example\demo\chat\service\ChatSessionService.java

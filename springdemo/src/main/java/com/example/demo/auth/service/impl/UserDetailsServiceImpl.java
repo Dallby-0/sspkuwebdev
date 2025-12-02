@@ -1,5 +1,6 @@
 package com.example.demo.auth.service.impl;
 
+import com.example.demo.auth.entity.CustomUserDetails;
 import com.example.demo.auth.entity.User;
 import com.example.demo.auth.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,15 +42,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                     .collect(java.util.stream.Collectors.toSet());
         }
         
-        // 创建并返回Spring Security的UserDetails对象
-        return new org.springframework.security.core.userdetails.User(
-                user.getUsername(),
-                user.getPassword(),
-                user.getStatus() == 1, // 假设status=1表示启用
-                true, // 账户未过期
-                true, // 凭证未过期
-                true, // 账户未锁定
-                authorities
-        );
+        // 创建并返回自定义的UserDetails对象
+        return new CustomUserDetails(user, authorities);
     }
 }
