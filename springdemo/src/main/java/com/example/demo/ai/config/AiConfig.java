@@ -35,7 +35,7 @@ public class AiConfig {
         /**
          * API密钥
          */
-        private String apiKey = "sk-1VezB3P359mVBoA9SNa1gtlkkL9KuR0dCavrpcqjNGPy6oG5";
+        private String apiKey = "sk-rhwxPVSftD5i92db6QyUnFeZlbt9uoVOBOWVpKSwvqBX3s4H";
 
         /**
          * API密钥ID

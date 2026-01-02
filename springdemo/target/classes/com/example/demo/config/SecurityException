@@ -1,0 +1,21 @@
+package com.example.demo.config;
+
+import com.example.demo.common.ApiResponse;
+import org.springframework.security.authorization.AuthorizationDeniedException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+/**
+ * 专门处理Spring Security相关异常的处理器
+ */
+@RestControllerAdvice
+public class SecurityExceptionHandler {
+
+    /**
+     * 处理权限被拒绝的异常
+     */
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    public ApiResponseu003cVoidu003e handleAuthorizationDenied(AuthorizationDeniedException ex) {
+        return ApiResponse.fail(403, "权限不足");
+    }
+}

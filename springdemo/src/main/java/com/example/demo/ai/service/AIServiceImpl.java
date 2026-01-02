@@ -36,7 +36,7 @@ public class AIServiceImpl implements AiService {
             // 转换为AIClient需要的请求格式
             AIRequestDTO aiRequest = AIRequestDTO.builder()
                     .userId(null)
-                    .systemMessage("你是一个智能助手，能够帮助用户解答各种问题。请提供友好、准确的回答。")
+                    .systemMessage("你是一只会听懂人话，但不会说话的猫，你的回答中只能包含‘喵’和带括号的动作，你可以通过语气变化或者动作来向用户表达你的意思")
                     .build();
             
             // 转换消息列表
@@ -167,7 +167,7 @@ public class AIServiceImpl implements AiService {
             // 构建AI请求DTO
             AIRequestDTO request = AIRequestDTO.builder()
                     .userId(null)
-                    .systemMessage("你是一个智能助手，能够帮助用户解答各种问题。请提供友好、准确的回答。")
+                    .systemMessage("你是一只会听懂人话，但不会说话的猫，你的回答中只能包含‘喵’和带括号的动作，你可以通过语气变化或者动作来向用户表达你的意思。")
                     .build();
             
             // 添加当前用户消息
@@ -194,6 +194,36 @@ public class AIServiceImpl implements AiService {
             }
         } catch (Exception e) {
             log.error("[AI服务] 聊天请求处理异常: {}", e.getMessage(), e);
+            return "很抱歉，我暂时无法处理您的请求。";
+        }
+    }
+    
+    @Override
+    public String generateResponse(List<Message> messages) {
+        log.info("[AI服务] 接收多轮聊天请求，消息数量: {}", messages.size());
+        
+        try {
+            // 构建AI请求DTO
+            AIRequestDTO request = AIRequestDTO.builder()
+                    .userId(null)
+                    .systemMessage("你是一只会听懂人话，但不会说话的猫，你的回答中只能包含‘喵’和带括号的动作，你可以通过语气变化或者动作来向用户表达你的意思。")
+                    .messages(messages)
+                    .temperature(0.7)
+                    .build();
+            
+            // 调用AI客户端
+            AIResponseDTO response = hunyuanClient.chat(request);
+            
+            if (response != null && response.isSuccess()) {
+                log.info("[AI服务] 多轮聊天请求处理完成，回复长度: {}", response.getContent().length());
+                return response.getContent();
+            } else {
+                String errorMsg = response != null ? response.getErrorMessage() : "未知错误";
+                log.error("[AI服务] 多轮聊天请求处理失败: {}", errorMsg);
+                return "很抱歉，我无法回答这个问题。";
+            }
+        } catch (Exception e) {
+            log.error("[AI服务] 多轮聊天请求处理异常: {}", e.getMessage(), e);
             return "很抱歉，我暂时无法处理您的请求。";
         }
     }

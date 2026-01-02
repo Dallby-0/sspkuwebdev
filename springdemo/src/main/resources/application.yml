@@ -72,9 +72,9 @@ ai:
     # API端点（OpenAI兼容接口）
     endpoint: https://api.hunyuan.cloud.tencent.com/v1/chat/completions
     # API密钥（实际使用时需要替换为真实的密钥）
-    api-key: sk-1VezB3P359mVBoA9SNa1gtlkkL9KuR0dCavrpcqjNGPy6oG5
+    api-key: sk-rhwxPVSftD5i92db6QyUnFeZlbt9uoVOBOWVpKSwvqBX3s4H
     # 默认模型名称
-    default-model: hunyuan-turbos-latest
+    default-model: hunyuan-2.0-instruct-20251111
     # 最大生成token数
     max-tokens: 1000
     # 温度参数

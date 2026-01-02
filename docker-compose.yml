@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  # MySQL数据库服务
+  mysql:
+    image: mysql:8.0
+    container_name: springdemo-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass_123
+      MYSQL_DATABASE: demo_db
+      MYSQL_USER: demo_user
+      MYSQL_PASSWORD: demo_pass_123
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+      MYSQL_INITDB_ARGS: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --init-connect='SET NAMES utf8mb4' --skip-character-set-client-handshake
+    volumes:
+      - ./springdemo/database/init:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - springdemo-network
+
+  # phpMyAdmin服务
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: springdemo-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root_pass_123
+    depends_on:
+      - mysql
+    ports:
+      - "8081:80"
+    networks:
+      - springdemo-network
+
+  # 后端Spring Boot服务
+  backend:
+    build:
+      context: ./springdemo
+      dockerfile: Dockerfile
+    container_name: springdemo-backend
+    restart: unless-stopped
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/demo_db?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=demo_user
+      - SPRING_DATASOURCE_PASSWORD=demo_pass_123
+    depends_on:
+      - mysql
+    ports:
+      - "8080:8080"
+    networks:
+      - springdemo-network
+
+  # 前端Vue服务
+  frontend:
+    build:
+      context: ./vue3-demo
+      dockerfile: Dockerfile
+    container_name: springdemo-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - springdemo-network
+
+volumes:
+  mysql_data:
+
+networks:
+  springdemo-network:
+    driver: bridge

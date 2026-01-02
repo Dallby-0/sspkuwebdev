@@ -27,8 +27,16 @@
 		<url/>
 	</scm>
 	<properties>
-		<java.version>17</java.version>
-	</properties>
+        <java.version>17</java.version>
+    </properties>
+    
+    <!-- 添加腾讯云SDK仓库 -->
+    <repositories>
+        <repository>
+            <id>tencent-cloud</id>
+            <url>https://mirrors.tencent.com/nexus/repository/maven-public/</url>
+        </repository>
+    </repositories>
     <dependencies>
         <!-- Web 基础能力 -->
         <dependency>
@@ -132,12 +140,7 @@
             <version>5.8.27</version>
         </dependency>
         
-        <!-- 腾讯云SDK核心依赖 -->
-        <dependency>
-            <groupId>com.tencentcloudapi</groupId>
-            <artifactId>tencentcloud-sdk-java</artifactId>
-            <version>4.0.11</version>
-        </dependency>
+
     </dependencies>
 
 

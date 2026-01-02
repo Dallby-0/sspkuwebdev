@@ -1,8 +1,11 @@
 package com.example.demo.chat.service;
 
+import com.example.demo.ai.dto.Message;
 import com.example.demo.ai.service.AiService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * AI服务类（使用真实AI调用）
@@ -23,6 +26,15 @@ public class ChatAIService {
      */
     public String generateResponse(String userMessage) {
         return aiService.generateResponse(userMessage);
+    }
+
+    /**
+     * 调用AI API生成回复（支持多轮对话）
+     * @param messages 对话历史消息列表
+     * @return AI生成的回复内容
+     */
+    public String generateResponse(List<Message> messages) {
+        return aiService.generateResponse(messages);
     }
 
     /**

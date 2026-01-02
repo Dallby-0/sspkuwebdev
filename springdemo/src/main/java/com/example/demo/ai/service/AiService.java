@@ -2,6 +2,9 @@ package com.example.demo.ai.service;
 
 import com.example.demo.ai.dto.AiChatRequest;
 import com.example.demo.ai.dto.AiChatResponse;
+import com.example.demo.ai.dto.Message;
+
+import java.util.List;
 
 /**
  * AI服务接口，定义AI模型调用的基本方法
@@ -34,4 +37,11 @@ public interface AiService {
      * @return AI回复
      */
     String generateResponse(String userMessage);
+    
+    /**
+     * 生成AI回复（支持多轮对话）
+     * @param messages 对话历史消息列表
+     * @return AI回复
+     */
+    String generateResponse(List<Message> messages);
 }
